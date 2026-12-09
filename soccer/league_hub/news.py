@@ -372,7 +372,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         return 0
 
     from llm_client import CommishBotAgent
-    agent = CommishBotAgent(max_tool_turns=NEWS_MAX_TOOL_TURNS)
+    agent = CommishBotAgent(max_tool_turns=NEWS_MAX_TOOL_TURNS, extra_instructions=sync_data.manager_roster_text())
     failures = 0
     # Each post is saved as soon as it's written, so one failure doesn't lose the others.
     for gw, kind in todo:

@@ -209,6 +209,26 @@ def gameweek_windows(gw_dates: dict, kickoffs: list) -> dict:
 
 
 
+def manager_roster_text() -> str:
+    """System prompt section for Commish Bot: every club and its manager. The league tools only
+    return team names, so without this the bot can't put a name to a team or a team to a name."""
+    seen = set()
+    lines = []
+    for team, meta in TEAM_MANAGER_MAP.items():
+        if meta["manager"] in seen:  # alternate spellings of a team name map to the same manager
+            continue
+        seen.add(meta["manager"])
+        # "Manager (Debutant)" -> "debutant", "Co-Commissioner" -> "co-commissioner"
+        role = meta["role"].removeprefix("Manager").strip(" ()").lower()
+        role = f" ({role})" if role else ""
+        lines.append(f"- {team}: {meta['manager']}{role}")
+    return (
+        "## The league's managers\n\n"
+        "Every club this season and who runs it. The tools only give team names, so use this to "
+        "put a manager to a team, or a team to a manager someone mentions by name.\n\n" + "\n".join(lines)
+    )
+
+
 def get_meta(team_name: str) -> dict:
     return TEAM_MANAGER_MAP.get(team_name, {
         "manager": team_name,
