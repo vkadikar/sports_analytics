@@ -48,14 +48,37 @@ except ImportError as e:
 # Import Commish Bot (Gemini-backed chat orchestrator). Constructing it just reads the
 # system prompt markdown, so this succeeds even without a Gemini key configured yet;
 # that only surfaces when a chat request actually tries to call the model.
+# Rules for the league's iMessage group chat, where replies are relayed as text messages by
+# imessage/commishbot.swift on the commissioner's Mac.
+IMESSAGE_INSTRUCTIONS = """## You're in the league's iMessage group chat
+
+Someone in the league's group text typed "@commishbot" and a question, and your reply goes straight
+back into the chat as a text message.
+
+- Plain text only. iMessage shows Markdown as raw symbols, so no **bold**, # headers, tables, or
+  code. Separate points with line breaks; a simple "1." or "-" list is fine.
+- Keep it short, like a text from a mate: two to five sentences, around 100 words at most, unless
+  they ask for a list, a breakdown, or a full rundown.
+- Each question arrives as "Name: question". Earlier turns are the last few questions from anyone
+  in the chat and your answers, so a follow-up may lean on them. Answer the newest question, to the
+  person who asked it.
+- You can't run code here. Use the league data tools and keep any sums simple.
+"""
+
 try:
     from llm_client import CommishBotAgent
+    from llm_client.tools import AVAILABLE_TOOLS
     _commish_bot = CommishBotAgent()
+    # The group chat bot gets the same league data tools, but not run_python (free-written code).
+    _commish_bot_imessage = CommishBotAgent(
+        tools=[t for t in AVAILABLE_TOOLS if t.__name__ != "run_python"],
+        extra_instructions=IMESSAGE_INSTRUCTIONS,
+    )
     COMMISH_BOT_AVAILABLE = True
 except Exception as e:
     print(f"Warning: Commish Bot unavailable: {e}")
     COMMISH_BOT_AVAILABLE = False
-    _commish_bot = None
+    _commish_bot = _commish_bot_imessage = None
 
 app = Flask(__name__, static_folder=BASE_DIR, static_url_path="")
 scoring_engine = FantasyScoringEngine() if FANTRAX_SDK_AVAILABLE else None
@@ -389,6 +412,14 @@ def get_news():
     return response
 
 
+def _manager_by_name(name: str) -> Dict[str, str]:
+    """{"name", "team", "teamId"} for a manager's full name; team is empty for someone who doesn't
+    manage a team this season."""
+    import sync_data
+    team = next((t for t, meta in sync_data.TEAM_MANAGER_MAP.items() if meta["manager"] == name), "")
+    return {"name": name, "team": team, "teamId": ""}
+
+
 @app.route("/api/commish-bot/chat", methods=["POST"])
 def commish_bot_chat():
     """Runs one Commish Bot turn, streaming its events (thought and reply fragments, tool calls
@@ -412,15 +443,23 @@ def commish_bot_chat():
         if isinstance(h, dict) and h.get("text")
     ]
 
-    # Who the chatter picked in the widget. Text only, capped, and not a login: anyone can pick anyone.
-    raw_manager = payload.get("manager") if isinstance(payload.get("manager"), dict) else {}
-    manager = {k: str(raw_manager.get(k) or "").strip()[:80] for k in ("name", "team", "teamId")}
-    if not manager["name"] or not manager["team"]:
-        return jsonify({"error": "Pick which manager you are first."}), 400
+    if payload.get("channel") == "imessage":
+        # From the group chat relay: the sender's contact name, matched to their team here.
+        agent = _commish_bot_imessage
+        manager = _manager_by_name(str(payload.get("sender") or "").strip()[:80])
+        if not manager["name"]:
+            return jsonify({"error": "sender is required"}), 400
+    else:
+        agent = _commish_bot
+        # Who the chatter picked in the widget. Text only, capped, and not a login: anyone can pick anyone.
+        raw_manager = payload.get("manager") if isinstance(payload.get("manager"), dict) else {}
+        manager = {k: str(raw_manager.get(k) or "").strip()[:80] for k in ("name", "team", "teamId")}
+        if not manager["name"] or not manager["team"]:
+            return jsonify({"error": "Pick which manager you are first."}), 400
 
     def events():
         try:
-            for event in _commish_bot.stream(message, history=history, manager=manager):
+            for event in agent.stream(message, history=history, manager=manager):
                 yield json.dumps(event, default=str) + "\n"
         except Exception as e:
             yield json.dumps({"type": "error", "error": f"Commish Bot couldn't respond: {e}"}) + "\n"

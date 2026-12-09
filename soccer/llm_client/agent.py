@@ -50,11 +50,15 @@ class CommishBotAgent:
         model: str = DEFAULT_MODEL,
         max_tool_turns: int = MAX_TOOL_TURNS,
         use_mcp: bool = True,
+        extra_instructions: str = "",
     ):
+        """`tools` replaces the local Python tools (default: tools.AVAILABLE_TOOLS); the fantrax_mcp
+        server's tools are always offered. `extra_instructions` is appended to the system prompt, for
+        a channel with its own rules (the iMessage group chat)."""
         self.model = model
         self.max_tool_turns = max_tool_turns
         self.system_prompt = "\n\n".join(
-            part for part in (Path(system_prompt_path).read_text(encoding="utf-8"), skill_index()) if part
+            part for part in (Path(system_prompt_path).read_text(encoding="utf-8"), skill_index(), extra_instructions) if part
         )
         self.local_tools = {t.__name__: t for t in (AVAILABLE_TOOLS if tools is None else tools)}
         self.use_mcp = use_mcp
@@ -113,6 +117,12 @@ class CommishBotAgent:
         """Who the user is, from the manager they picked in the chat widget."""
         if not manager:
             return ""
+        if not manager.get("team"):
+            return (
+                "## Who you're talking to\n\n"
+                f"You're talking to **{manager['name']}**, who's in on the league banter but doesn't "
+                "manage a team this season. Address them by first name now and then."
+            )
         team_id = f" (Fantrax team ID `{manager['teamId']}`)" if manager.get("teamId") else ""
         return (
             "## Who you're talking to\n\n"
