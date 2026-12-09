@@ -6,9 +6,15 @@ name: League news
 
 on:
   schedule:
-    # 12:30 UTC = 8:30 AM ET in summer, 7:30 AM in winter: before the home page's 9 AM ET switch
-    # to the next gameweek, so the new recap and preview are live when it happens.
+    # Aiming for before the home page's 9 AM ET switch to the next gameweek. GitHub starts scheduled
+    # runs late, often by 8-14 hours, so the extra runs keep a short gap between gameweeks (a midweek
+    # round) from slipping past without a recap or preview. Runs with nothing due just sync and exit.
     - cron: "30 12 * * *"
+    - cron: "30 0 * * *"
+  # Right after the model publishes a gameweek's predictions, so the preview can use them.
+  workflow_run:
+    workflows: ["Fantasy points model"]
+    types: [completed]
   workflow_dispatch:
 
 permissions:

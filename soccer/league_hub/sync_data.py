@@ -185,15 +185,20 @@ def fetch_pl_kickoffs() -> list:
 def gameweek_windows(gw_dates: dict, kickoffs: list) -> dict:
     """Start, official end, and home-page switch datetimes for each Fantrax gameweek.
 
-    A gameweek ends GAMEWEEK_END_AFTER_LAST_KICKOFF after the last real fixture kicking off inside its
-    Fantrax date range (without fixture data, at midnight after Fantrax's last day). The home page
-    switches to the next gameweek at the first SWITCH_TIME at or after that end.
+    A gameweek starts at the first real fixture kicking off inside its Fantrax date range and ends
+    GAMEWEEK_END_AFTER_LAST_KICKOFF after the last one (without fixture data, at midnight on Fantrax's
+    first day and midnight after its last). Fantrax's range often opens a day or more before the first
+    kickoff, so starting there would mark the gameweek live with every score at 0, and close the
+    window for its preview, before a ball is kicked. After a midweek round that gap is the whole time
+    between one gameweek ending and the next. The home page switches to the next gameweek at the
+    first SWITCH_TIME at or after the end.
     """
     windows = {}
     for gw, d in gw_dates.items():
-        start = datetime.combine(d["start"], time.min, LEAGUE_TZ)
+        period_start = datetime.combine(d["start"], time.min, LEAGUE_TZ)
         period_end = datetime.combine(d["end"] + timedelta(days=1), time.min, LEAGUE_TZ)
-        in_window = [k for k in kickoffs if start <= k < period_end]
+        in_window = [k for k in kickoffs if period_start <= k < period_end]
+        start = min(in_window) if in_window else period_start
         last_kickoff = max(in_window) if in_window else None
         end = last_kickoff + GAMEWEEK_END_AFTER_LAST_KICKOFF if last_kickoff else period_end
         switch = datetime.combine(end.date(), SWITCH_TIME, LEAGUE_TZ)
