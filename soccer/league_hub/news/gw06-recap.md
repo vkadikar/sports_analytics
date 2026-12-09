@@ -1,103 +1,111 @@
 ---
 kind: recap
 gameweek: 6
-title: Carnage, Cock-Ups, and a Proper Ton: Gameweek 6 Was Pure Filth
-published: 2026-10-27T06:25:17-04:00
+title: Total Anarchy, Bench Catastrophes, and Smip's Historic Stinker
+published: 2026-12-08T20:11:39-05:00
 model: gemini-3.8-flash
 ---
 
-## The Results
+Pull up a stool, grab a proper pint, and shut yer traps. Gameweek 6 was an absolute bloody fever dream. The league average collapsed down to an embarrassing 71.96—well off the 85.62 season pace—because half the gaffers in this division clearly had a skinful on Friday night and forgot how to pick an eleven. We saw managers leavin' half a ton of points on the pine, gaffers rollin' out blokes who didn't even lace up their boots, and Smip Estonian settin' a brand-new league benchmark for total, unadulterated uselessness. Let’s get stuck right into the wreckage.
 
-**FC Purulona 95.0 – 80.25 MOO FC**  
-What an absolute barnburner to kick thin's off. Purulona pulled off a right proper upset over second-placed MOO FC thanks to Gianluigi Donnarumma goin' full brick wall in goal for 24.0 points, backin' up Rayan Cherki’s silky 19.0 and Johan Manzambi’s 16.0. MOO FC put up a bloody brave scrap with John McGinn bagging 19.0 and Bart Verbruggen pullin' 17.25 between the sticks, but startin' two total ghosts in Cody Gakpo (0) and Antonee Robinson (0) meant they shot themselves straight in the foot. 
+## The results
 
-**seanbridges7 87.5 – 82.75 Birds & Bees FC**  
-An absolute tear-up that went right down to the wire, settled by one man havin' the game of his puff. Kiernan Dewsbury-Hall went completely mental for seanbridges7, droppin' an astonishing 28.5 points alongside Riccardo Calafiori's massive 19.0 at the back to drag 'is gaffer over the line. Birds & Bees FC will be cryin' into their pints all bleedin' week—Maxim De Cuyper’s 18.25 and Igor Thiago’s 14.0 weren't enough after keeper Djordje Petrovic dropped an apocalyptic -4.75 stink bomb.
+**Toadenham Frogspur 100.25 – 34.0 Smip Estonian**
+Ari Diddams bagged the only ton in the entire league this week, and he did it while treatin' Shawn Hussain like an absolute punchbag. Toadenham had points flyin' in from all over the gaff—Morgan Rogers (16.0) runnin' riot, Adam Wharton (14.5) pullin' strings, and both Pedro Neto (14.0) and Declan Rice (14.0) puttin' in proper shifts. On the other side of the pitch, Smip was a bleedin' crime against football. Shawn’s lot crawled to 34.0 points—the lowest bloody score recorded by anyone all season! His top scorer was Morgan Gibbs-White on a measly 8.5, while Ryan Giles clocked a doughnut (0.0) and Jordan Pickford earned a single quid (1.0). Smip put up 142 in Week 2 and now this pub-team rubbish. Proper Jykell and Hyde stuff, mate.
 
-**youngmoon 86.0 – 61.0 WayneRooney10**  
-youngmoon continues 'is climb up the table without breakin' a sweat, clobberin' the league’s resident whipping boys. Thierno Barry led the line like an absolute unit with 20.0 points, while Luka Vuskovic (17.0) and Yeremy Pino (16.5) gave WayneRooney10 a right paddlin'. Bryan Mbeumo showed some bottle for Wayne with 18.5, but when half your outfielders turn in donuts or minus points, you’re headin' straight for the scrapheap.
+**FC Purulona 95.0 – 80.25 MOO FC**
+A heavyweight tear-up where Purulona took the points despite startin' Vitalii Mykolenko for a fat zero. The difference? Gianluigi Donnarumma between the sticks turned into a brick wall for a monstrous 24.0 points, backed up by Rayan Cherki dancin' through for 19.0 and Johan Manzambi chippin' in with 16.0. MOO FC put up a brave fight behind John McGinn (19.0), Bart Verbruggen (17.25), and Evanilson (15.0), but shootin' yourself in both feet with two no-shows—Antonee Robinson (0.0) and Cody Gakpo (0.0)—left 'em dead in the water. 
 
-**Toadenham Frogspur 100.25 – 34.0 Smip Estonian**  
-Call the bloody coppers, 'cause this wasn't a fantasy matchup—it was a public execution. Frogspur racked up the only triple-digit score of the weekend, gettin' lovely shifts from Morgan Rogers (16.0), Adam Wharton (14.5), Declan Rice (14.0), and Pedro Neto (14.0). Smip Estonian, on the other hand, put on the most pathetic, limp-wristed display seen down these parts in donkey's years, scrappin' together an embarrassing 34.0 points with Jayden Bogle (5.75) as their top bloomin' defender.
+**FC VAR 90.75 – 38.5 Wallalujah**
+Varun Kadikar keeps his jammy streak alive to stay undefeated at 6-0-0, swatting Wallalujah aside like a bluebottle. FC VAR didn't even care that Pascal Struijk had a bleedin' mare with -4.0 points, because Joao Pedro (23.0) and Nicolas Jackson (17.5) tore the opposition to shreds. Wallalujah, meanwhile, put on an absolute horror show. Malick Thiaw (-3.25), Neco Williams (-1.0), and Marcus Tavernier (-1.0) all managed to go backwards, while Ismaila Sarr and William Osula barely broke a sweat for double zeroes. Absolute Sunday League garbage.
 
-**FC VAR 90.75 – 38.5 Wallalujah**  
-The league leaders just keep rollin', and they didn't even break into third gear to dismantle a toothless Wallalujah outfit. Joao Pedro ran riot with 23.0 points and Nicolas Jackson chipped in with 17.5, renderin' Pascal Struijk’s bloody -4.0 disasterclass completely irrelevant. Wallalujah rolled over like a tired dog; Malick Thiaw (-3.25) and Marcus Tavernier (-1.0) dragged 'em straight into the gutter.
+**seanbridges7 87.5 – 82.75 Birds & Bees FC**
+Game of the weekend, this one, decided by the finest of margins. Sean had Kiernan Dewsbury-Hall turn into prime Zidane with a league-best 28.5 points, alongside Riccardo Calafiori smashing 19.0 from the back. That firepower was just enough to survive Antonio Silva's comical -4.25 and a Cristhian Mosquera no-show. The Bees will be cryin' into their lager all week: Maxim De Cuyper (18.25) and Igor Thiago (14.0) did the business, but Djordje Petrovic had an absolute shocker in goal with -4.75 points. Throw in 15.5 points rotting on the bench, and Birds & Bees bottled what should've been a comfortable W.
 
-**Estimated Profit 75.5 – 51.0 Traderjoe18**  
-A scrappy, ugly affair, but Estimated Profit won't give a toss after pocketin' the points. Elliot Anderson’s 15.5 and Erling Haaland’s 12.5 did the graft, while Traderjoe18 produced the managerial brain-fart of the millennium. Startin' Eberechi Eze for a zero while Adrien Truffert (-1.75) and Alisson Becker (-2.75) went backwards was bad enough, but wait till you see who was chillin' on 'is bench.
+**youngmoon 86.0 – 61.0 WayneRooney10**
+Young Moon marches on into the top two, leaned heavily on Thierno Barry (20.0), Luka Vuskovic (17.0), Yeremy Pino (16.5), and Cole Palmer (16.0). That front-foot blitz easily covered up Tyler Adams (-0.5), Lewis Hall (-0.75), and Joachim Andersen's no-show. For WayneRooney10, it’s the same old sad song down at the bottom: Bryan Mbeumo (18.5) and Noni Madueke (14.0) gave it some welly, but the rest of the squad was softer than melted butter. Ronald Araujo went negative (-0.25), Omar Marmoush offered sod all (1.0), and Wayne remains rock bottom without a bleedin' win to his name.
 
-**Arnie-senal 76.5 – 48.5 sduvuuru**  
-Arnie-senal bagged their second win of the campaign with a proper no-nonsense defensive clinic, marshalled by Nordi Mukiele (13.5), Kristoffer Ajer (12.5), and James Justin (10.75). sduvuuru had Sven Botman puttin' in a monster 17.0 shift, but startin' two no-shows in Mikkel Damsgaard and Alex Scott alongside Lukas Hornícek (-3.75) and Virgil van Dijk (-3.25) turned 'is Sunday into absolute sorrow.
+**Arnie-senal 76.5 – 48.5 sduvuuru**
+Arnav Jain dragged himself out of the basement by grindin' down a crippled sduvuuru side. It wasn't pretty—Bruno Fernandes could only muster 2.5 points—but Nordi Mukiele (13.5), Kristoffer Ajer (12.5), and James Justin (10.75) built a solid wall. Mind you, sduvuuru made it easy as pie: two no-shows in Mikkel Damsgaard and Alex Scott, plus negative stinkers from Virgil van Dijk (-3.25) and keeper Lukas Hornícek (-3.75). When Sven Botman (17.0) is your only lad awake, you deserve to get battered.
 
----
+**Estimated Profit 75.5 – 51.0 Traderjoe18**
+Estimated Profit won this scrap without breakin' a sweat thanks to Elliot Anderson (15.5) and Erling Haaland (12.5), but let’s be honest: Joe Lei handed this over on a silver bleedin' platter. Joe’s starters were an embarrassment—Alisson Becker (-2.75) chuckin' 'em in his own net, Adrien Truffert (-1.75) slippin' over, and Shea Charles plodding to 3.0 points while Eberechi Eze took the weekend off. An ugly game won by the only bloke who didn't actively sabotage himself.
 
-## Team of the Week
+## Champions League
 
-Line up in a proper 4-3-3 this week, lads, 'cause the backline actually showed up to work for once:
+The European nights kicked off this week with Group Stage Matchday 1, and it produced pure drama across the board. 
 
-- **GK: Gianluigi Donnarumma** (FC Purulona) – 24.0 pts  
-- **DEF: Riccardo Calafiori** (seanbridges7) – 19.0 pts  
-- **DEF: Maxim De Cuyper** (Birds & Bees FC) – 18.25 pts  
-- **DEF: Sven Botman** (sduvuuru) – 17.0 pts  
-- **DEF: Luka Vuskovic** (youngmoon) – 17.0 pts  
-- **MID: Kiernan Dewsbury-Hall** (seanbridges7) – 28.5 pts  
-- **MID: John McGinn** (MOO FC) – 19.0 pts  
-- **MID: Rayan Cherki** (FC Purulona) – 19.0 pts  
-- **FWD: Joao Pedro** (FC VAR) – 23.0 pts  
-- **FWD: Thierno Barry** (youngmoon) – 20.0 pts  
-- **FWD: Bryan Mbeumo** (WayneRooney10) – 18.5 pts  
+- **Traderjoe18 (Joseph Lei) 51 – 90.75 FC VAR (Varun Kadikar)**: Varun carried his league juggernaut into Europe, ridin' high on Joao Pedro (23.0) and Nicolas Jackson (17.5). Joe was dead on arrival after his catastrophic bench calls, leavin' Daichi Kamada (14.0) and Matheus Cunha (13.0) fightin' a lost cause.
+- **Arnie-senal (Arnav Jain) 76.5 – 34 Smip Estonian (Shawn Hussain)**: Arnav bagged a massive opening three points behind resolute shifts from Nordi Mukiele (13.5) and Kristoffer Ajer (12.5). Shawn's Estonian outfit collapsed entirely, with Morgan Gibbs-White (8.5) leadin' a side that couldn't even break the 35-point barrier.
+- **youngmoon (Young Moon) 86 – 100.25 Toadenham Frogspur (Ari Diddams)**: A proper barnburner! Young Moon put up a fierce fight with Thierno Barry (20.0) and Luka Vuskovic (17.0), but Ari's Toadenham machine hit top gear thanks to Morgan Rogers (16.0), Adam Wharton (14.5), and Pedro Neto (14.0).
 
-**Gameweek MVP:** **Kiernan Dewsbury-Hall** (28.5 pts). Put the entire seanbridges7 squad on 'is back, won the match single-handedly, and saved 'is gaffer from a right mouthful down the boozer. Take a bow, son.
+**Group Table after Matchday 1:**
+1. Toadenham Frogspur (Ari Diddams) — P1 W1 D0 L0, 3 pts, 100.25 PF, 86.0 PA
+2. FC VAR (Varun Kadikar) — P1 W1 D0 L0, 3 pts, 90.75 PF, 51.0 PA
+3. Arnie-senal (Arnav Jain) — P1 W1 D0 L0, 3 pts, 76.5 PF, 34.0 PA
+4. youngmoon (Young Moon) — P1 W0 D0 L1, 0 pts, 86.0 PF, 100.25 PA
+5. Traderjoe18 (Joseph Lei) — P1 W0 D0 L1, 0 pts, 51.0 PF, 90.75 PA
+6. Smip Estonian (Shawn Hussain) — P1 W0 D0 L1, 0 pts, 34.0 PF, 76.5 PA
 
----
+With four matchdays still to play (GW 11, 16, 21, 26), all six clubs are firmly in the runnin' for the top four semi-final spots. Nobody is through and nobody is out yet, but Ari, Varun, and Arnav have stolen the march. Next European scrap goes down in Gameweek 11!
 
-## Flops and Blunders
+## Team of the week
 
-If you're checkin' your team sheet on a Saturday mornin' with your eyes shut, this is what happens. We had duds everywhere you looked:
+Line up in a proper 4-3-3 formation, because this lot actually did their jobs this weekend:
 
-- **The Missing Persons:** Cody Gakpo and Antonee Robinson both failed to lace up for MOO FC, Mikkel Damsgaard and Alex Scott went AWOL for sduvuuru, Eberechi Eze took the weekend off for Traderjoe18, Cristhian Mosquera went missin' for seanbridges7, and Vitalii Mykolenko ghosted FC Purulona. Get some alarm clocks bought, you lazy sods.
-- **The Stinkers:** Djordje Petrovic topped the hall of shame with -4.75 points for Birds & Bees FC, closely stalked by Antonio Silva (-4.25 for seanbridges7), Pascal Struijk (-4.0 for FC VAR), Lukas Hornícek (-3.75 for sduvuuru), and Virgil van Dijk (-3.25 for sduvuuru). 
-- **The Bench Traitors:** Wallalujah left Dan Ndoye (18.0) and Emi Martinez (11.0) twiddlin' their thumbs while playin' blokes who scored minus points. Birds & Bees FC kept Dominic Solanke (15.5) tucked up under a blanket. But none of 'em touch the absolute circus act over at Traderjoe18...
+- **GK**: Gianluigi Donnarumma (FC Purulona) – 24.0 pts
+- **DEF**: Riccardo Calafiori (seanbridges7) – 19.0 pts
+- **DEF**: Maxim De Cuyper (Birds & Bees FC) – 18.25 pts
+- **DEF**: Luka Vuskovic (youngmoon) – 17.0 pts
+- **DEF**: Sven Botman (sduvuuru) – 17.0 pts
+- **MID**: Kiernan Dewsbury-Hall (seanbridges7) – 28.5 pts **(MVP)**
+- **MID**: Rayan Cherki (FC Purulona) – 19.0 pts
+- **MID**: John McGinn (MOO FC) – 19.0 pts
+- **FWD**: Joao Pedro (FC VAR) – 23.0 pts
+- **FWD**: Thierno Barry (youngmoon) – 20.0 pts
+- **FWD**: Bryan Mbeumo (WayneRooney10) – 18.5 pts
 
----
+**Gameweek MVP**: Kiernan Dewsbury-Hall. 28.5 points of pure class for seanbridges7, draggin' his gaffer over the line almost single-handedly.
 
-## Bench Pain
+## Flops and blunders
 
-**Traderjoe18** takes the biscuit, the tin, and the whole bloody tea tray. He managed an actual score of 51.0 against an optimal score of 108.5—leavin' a sickening **57.5 points** on 'is pine! 
+Stone the crows, where do we start with the absolute clowns this week? 
 
-He left Jeremy Doku (28.0), Nico González (22.0), and Ryan Gravenberch (10.5) freezin' their bollocks off on the bench while trotters like Shea Charles (3.0) and Adrien Truffert (-1.75) were out there stinkin' out the pitch. He could've won 'is matchup by 33 points with 'is eyes closed. Instead, he lost by 24.5. Absolute clown behaviour.
+First off, Djordje Petrovic (Birds & Bees FC) takin' the crown for starter calamity with a mind-boggling -4.75 in goal. Antonio Silva (seanbridges7) wasn't far behind on -4.25, while Pascal Struijk (-4.0 for FC VAR), Lukas Hornícek (-3.75 for sduvuuru), Virgil van Dijk (-3.25 for sduvuuru), and Malick Thiaw (-3.25 for Wallalujah) all played like they had their boots on backwards.
 
-Shout out to **Wallalujah** as well, leavin' 32.0 points behind (38.5 actual vs 70.5 optimal), and **Toadenham Frogspur**, who hit a ton (100.25) but still managed to leave 27.75 points on the wood. 
+Then you've got the sleepy managers leavin' ghosts in their starting eleven: MOO FC started two blokes who never touched the grass in Antonee Robinson and Cody Gakpo, sduvuuru doubled down on zeroes with Mikkel Damsgaard and Alex Scott, while Vitalii Mykolenko (FC Purulona), Cristhian Mosquera (seanbridges7), Joachim Andersen (youngmoon), and Eberechi Eze (Traderjoe18) all sat on their backsides earnin' sweet FA.
 
----
+On the pine, the blunders were criminal. Wallalujah had Dan Ndoye baggin' 18.0 points on the bench while Marcus Tavernier scored -1.0 on the pitch. Birds & Bees benched Dominic Solanke (15.5) in a game they lost by less than five. Smip left Bruno Guimaraes (12.0) chillin' while Chema Andres trotted out for 3.0. But none of 'em come close to what happened over at Traderjoe18...
 
-## The Table
+## Bench pain
 
-Six weeks in and the cream is risin' while the muppets are sinkin':
+Traderjoe18, what on earth were you smokin', son? Joseph Lei put on the most boneheaded tactical display in league history, leavin' a staggering **57.5 points** on the table (51.0 actual vs 108.5 optimal)! Joe racked up 60.5 points on his bench alone. He kept Jeremy Doku (28.0) and Nico González (22.0)—plus Ryan Gravenberch (10.5)—tucked up in bed while trottin' out Shea Charles (3.0) and a zero from Eze. Joe lost by 24.5 points; with even one of his benched stars startin', he wins at a canter. The worst single bench blunder of the week belongs to him: benching Doku's 28.0 for Charles's 3.0 is a 25-point swing of pure self-harm.
 
-**The Top Four:**  
-1. **FC VAR** – 18 pts (6-0-0) — *Still perfect, still smug.*  
-2. **youngmoon** – 12 pts (4-0-2) ▲2 *Sneakin' up into second on points for.*  
-3. **MOO FC** – 12 pts (4-0-2) ▼1 *Humbled by Purulona.*  
-4. **FC Purulona** – 12 pts (4-0-2) ▲2 *Back in the big time after a massive scalp.*  
+Shoutout to Wallalujah as well, who left 32.0 points behind (38.5 actual vs 70.5 optimal), and Birds & Bees leavin' 23.0 points on the bench to throw away their matchup.
 
-**The Basement Dwellers:**  
-12. **Toadenham Frogspur** – 6 pts (2-0-4) ▲1 *Out of the drop zone after a 100-point rout.*  
-13. **Traderjoe18** – 6 pts (2-0-4) ▼2 *Slumpin' hard after an all-time tactical disaster.*  
-14. **WayneRooney10** – 0 pts (0-0-6) — *Played six, lost six. Proper tragic.*  
+## The table
 
----
+FC VAR sits pretty at the summit all on his tod, while the scrap for the top four heats up:
+
+1. **FC VAR** – 18 pts (6-0-0) [-]
+2. **youngmoon** – 12 pts (4-0-2) [▲2]
+3. **MOO FC** – 12 pts (4-0-2) [▼1]
+4. **FC Purulona** – 12 pts (4-0-2) [▲2]
+
+Down at the greasy end, things are lookin' proper bleak:
+
+12. **Toadenham Frogspur** – 6 pts (2-0-4) [▲1]
+13. **Traderjoe18** – 6 pts (2-0-4) [▼2]
+14. **WayneRooney10** – 0 pts (0-0-6) [-]
 
 ## Awards
 
-- **Manager of the Week:** **Toadenham Frogspur** (100.25 pts) — The only gaffer in the entire league to crack triple figures this round. An absolute demolition job.
-- **Wooden Spoon:** **Smip Estonian** (34.0 pts) — 34 points across eleven men? My nan could hobble out in slippers and score more than that.
-- **Robbery of the Week:** **Estimated Profit** — Put up a thoroughly mediocre 75.5 points and walked away with a win solely because Traderjoe18 forgot how to set a lineup. 
-- **Heartbreak of the Week:** **Birds & Bees FC** — Dropped 82.75 points, which would've beaten ten other sides in the league, only to get done over by 4.75 points because their keeper scored -4.75. Proper sickening.
-- **Benchwarmer of the Century:** **Traderjoe18** — Jeremy Doku's 28.0 and Nico González's 22.0 sat on the wood. Put him in stocks outside the pub and throw rotten tomatoes at 'im.
+- **Manager of the Week**: Toadenham Frogspur (Ari Diddams) — the only gaffer with the bottle to break the century mark (100.25) on a weekend where everyone else went missin'.
+- **Wooden Spoon**: Smip Estonian (Shawn Hussain) — 34.0 points. An all-time league low for the season. Hang yer head in shame, mate.
+- **Robbery of the Week**: Estimated Profit — put up a bog-standard 75.5, but walked away with all three points because his opponent had a complete tactical meltdown.
+- **Heartbreak of the Week**: Birds & Bees FC — cracked 82.75 points (outscoring four winning teams this week!), but got pipped by 4.75 because his keeper went rogue with -4.75 and Solanke sat freezin' on the pine.
+- **Benchwarmer of the Week**: Traderjoe18 (Joseph Lei) — 57.5 points left behind, includin' 50 combined from Doku and Nico González. Pint of milk and an early night for you, sunshine.
 
----
+## Looking ahead
 
-## Looking Ahead
-
-Gameweek 7 brings an absolute humdinger: **MOO FC vs Wallalujah**. Both sides were sittin' pretty in the top three before gettin' completely battered this weekend, and neither can afford to drop two on the spin if they want to keep FC VAR in their sights. Grab your pints early for that one, lads!
+Gameweek 7 is right round the corner, and the absolute blockbuster is **MOO FC square up against Wallalujah**. Both sit tied on 12 points in the top five, both took a right hidin' this weekend, and neither can afford another slip if they fancy catchin' the runaways at the top. Sort yer lineups out, lads!
