@@ -68,11 +68,12 @@ back into the chat as a text message.
 try:
     from llm_client import CommishBotAgent
     from llm_client.tools import AVAILABLE_TOOLS
-    _commish_bot = CommishBotAgent()
+    from sync_data import manager_roster_text
+    _commish_bot = CommishBotAgent(extra_instructions=manager_roster_text())
     # The group chat bot gets the same league data tools, but not run_python (free-written code).
     _commish_bot_imessage = CommishBotAgent(
         tools=[t for t in AVAILABLE_TOOLS if t.__name__ != "run_python"],
-        extra_instructions=IMESSAGE_INSTRUCTIONS,
+        extra_instructions=manager_roster_text() + "\n\n" + IMESSAGE_INSTRUCTIONS,
     )
     COMMISH_BOT_AVAILABLE = True
 except Exception as e:
