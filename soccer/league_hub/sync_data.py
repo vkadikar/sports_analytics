@@ -403,6 +403,19 @@ def resolve_knockouts(schedule: dict, slots: dict, gw_status, score_of, seats: d
     return resolved, ties
 
 
+def resolve_tournaments(completed_gws, gw_status, score_of) -> dict:
+    """Both cups as of the given results: the Champions League group table, and each cup's fixtures
+    (placeholders filled in once decided) and knockout ties. news.py also calls this with results cut
+    off at an earlier gameweek, to write about the cups as they stood then."""
+    cl_group_table = build_cl_group_table(completed_gws, score_of)
+    cl_group_done = all(gw in completed_gws for gw, ms in CL_SCHEDULE_DEFS.items() if "tie" not in ms[0])
+    cl_seats = dict(zip(CL_GROUP_SEATS, (r["team"] for r in cl_group_table))) if cl_group_done else {}
+    cl_fixtures, cl_ties = resolve_knockouts(CL_SCHEDULE_DEFS, CL_SLOTS, gw_status, score_of, cl_seats)
+    cup_fixtures, cup_ties = resolve_knockouts(LINGINENI_SCHEDULE_DEFS, LINGINENI_SLOTS, gw_status, score_of)
+    return {"cl_group_table": cl_group_table, "cl_group_done": cl_group_done, "cl_fixtures": cl_fixtures,
+            "cl_ties": cl_ties, "cup_fixtures": cup_fixtures, "cup_ties": cup_ties}
+
+
 def bracket_rounds(rounds: list, ties: dict) -> list:
     """Rounds for the site's brackets, with each tie's clubs written as "Manager (Team)" once known."""
     def entrant(team: str, bye: bool = False) -> str:
@@ -634,11 +647,9 @@ def main():
             return None
         return round(float(scores[(gw, team)]), 2)
 
-    cl_group_table = build_cl_group_table(completed_gws, score_of)
-    cl_group_done = all(gw in completed_gws for gw, ms in CL_SCHEDULE_DEFS.items() if "tie" not in ms[0])
-    cl_seats = dict(zip(CL_GROUP_SEATS, (r["team"] for r in cl_group_table))) if cl_group_done else {}
-    cl_fixtures, cl_ties = resolve_knockouts(CL_SCHEDULE_DEFS, CL_SLOTS, gw_status, score_of, cl_seats)
-    cup_fixtures, cup_ties = resolve_knockouts(LINGINENI_SCHEDULE_DEFS, LINGINENI_SLOTS, gw_status, score_of)
+    cups = resolve_tournaments(completed_gws, gw_status, score_of)
+    cl_group_table, cl_fixtures, cl_ties = cups["cl_group_table"], cups["cl_fixtures"], cups["cl_ties"]
+    cup_fixtures, cup_ties = cups["cup_fixtures"], cups["cup_ties"]
 
     gameweek_matchups = {}
     weekly_high_scores = []

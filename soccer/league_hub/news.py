@@ -60,31 +60,175 @@ PUBLISHING_NOTE = (
 )
 
 
-def cup_section(fixtures: List[Dict[str, Any]], final: bool) -> str:
-    """Prompt text for a gameweek's Lingineni Cup ties. The Fantrax tools only know the head-to-head
-    scores, not which fixtures are cup ties, so this comes from the synced data.js fixtures."""
-    ties = [m for m in fixtures if m.get("competition") == "lingineni_cup"]
-    if not ties:
-        return ""
+# The Fantrax tools only know each gameweek's head-to-head league matchups. The two cups are separate
+# pairings scored on the same gameweek totals, so their fixtures, tables and brackets come from
+# sync_data, worked out from the results up to the post's point in time.
+CUPS = [
+    {
+        "name": "Champions League",
+        "schedule": "CL_SCHEDULE_DEFS",
+        "rounds": "CL_ROUNDS",
+        "fixtures": "cl_fixtures",
+        "ties": "cl_ties",
+        "rules": (
+            "Six clubs each play the other five once, one matchday per group-stage gameweek, using that "
+            "gameweek's scores (a separate pairing from the league matchup). A win is 3 points and a draw 1, "
+            "ranked on points, then points for. The top four go through to two-legged semi-finals on "
+            "aggregate (1st v 4th, 2nd v 3rd), then a one-leg final."
+        ),
+    },
+    {
+        "name": "Lingineni Cup",
+        "schedule": "LINGINENI_SCHEDULE_DEFS",
+        "rounds": "LINGINENI_ROUNDS",
+        "fixtures": "cup_fixtures",
+        "ties": "cup_ties",
+        "rules": (
+            "Single elimination, using that gameweek's scores (a separate pairing from the league matchup): "
+            "the higher score goes through, on aggregate in two-legged ties. Clubs entered by last season's "
+            "finish: the bottom four in Round 1, the next six in Round 2, and the top four with byes to the "
+            "quarter-finals."
+        ),
+    },
+]
+
+
+def _num(x: float) -> str:
+    return f"{x:g}"
+
+
+def _club(sd, team: str) -> str:
+    """"Team (Manager)", or a placeholder such as "Winner QF1" marked as undecided."""
+    meta = sd.TEAM_MANAGER_MAP.get(team)
+    return f"{team} ({meta['manager']})" if meta else f"{team} (not decided yet)"
+
+
+def _tie_gws(schedule: Dict[int, List[Dict[str, Any]]]) -> Dict[str, List[int]]:
+    gws: Dict[str, List[int]] = {}
+    for gw in sorted(schedule):
+        for m in schedule[gw]:
+            if "tie" in m:
+                gws.setdefault(m["tie"], []).append(gw)
+    return gws
+
+
+def _tie_line(sd, tie: Dict[str, Any], gws: List[int], trophy: str = "") -> str:
+    """One knockout tie: who, when, and its result or aggregate so far. `trophy` names the cup for its final."""
+    home = _club(sd, tie["home"]) + (" (bye to this round)" if tie["homeBye"] else "")
+    away = _club(sd, tie["away"])
+    two_legs = len(gws) > 1
+    if not tie["legs"]:
+        return f"{home} vs {away}, GW {' & '.join(map(str, gws))}" + (" (two legs, on aggregate)" if two_legs else "")
+    score = f"{home} {_num(tie['homeScore'])} - {_num(tie['awayScore'])} {away}"
+    if two_legs:
+        legs = "; ".join(f"GW {l['gw']} {_num(l['homeScore'])} - {_num(l['awayScore'])}" for l in tie["legs"])
+        score += f" on aggregate ({legs}, in the same order)"
+    if tie["winner"]:
+        return f"{score}: {tie['winner']} {'won the ' + trophy if trophy else 'went through'}"
+    if tie["level"]:
+        return f"{score}: level, waiting on a commissioners' ruling (the bylaws have no tiebreak)"
+    return f"{score}, second leg in GW {gws[-1]}"
+
+
+def _final_tie(sd, cup: Dict[str, Any]) -> str:
+    return getattr(sd, cup["rounds"])[-1]["matches"][-1]
+
+
+def _knockout_line(sd, cup: Dict[str, Any], state: Dict[str, Any], tie_id: str) -> str:
+    tie_gws = _tie_gws(getattr(sd, cup["schedule"]))
+    trophy = cup["name"] if tie_id == _final_tie(sd, cup) else ""
+    return _tie_line(sd, state[cup["ties"]][tie_id], tie_gws[tie_id], trophy)
+
+
+def _fixture_lines(sd, gw: int, cup: Dict[str, Any], state: Dict[str, Any], score_of, played: bool) -> List[str]:
     lines = []
-    for m in ties:
-        score = f" {m['homeScore']:g} - {m['awayScore']:g}" if final else " vs"
-        lines.append(f"- {m['tournamentStage']}: {m['homeTeam']} ({m['home']}){score} {m['awayTeam']} ({m['away']})")
-    if final:
-        return (
-            "\n\nThis gameweek also carried Lingineni Cup ties, which are single elimination (the higher "
-            "score goes through) and are played in the same gameweek's matchups. Give them their own "
-            "`## Lingineni Cup` section right after the results, covering who went through and who went "
-            "out, with the key players, and don't speculate about who they meet next:\n" + "\n".join(lines)
-        )
-    return (
-        "\n\nThis gameweek also carries Lingineni Cup ties, which are single elimination (the higher "
-        "score goes through). Give them their own `## Lingineni Cup` section right after the match of "
-        "the week, with a pick for each and what's at stake for the loser:\n" + "\n".join(lines)
-    )
+    for m in state[cup["fixtures"]].get(gw, []):
+        if "tie" in m:
+            lines.append(f"- {m['stage']}: {_knockout_line(sd, cup, state, m['tie'])}")
+        else:
+            home, away = _club(sd, m["homeTeam"]), _club(sd, m["awayTeam"])
+            score = f"{_num(score_of(gw, m['homeTeam']) or 0)} - {_num(score_of(gw, m['awayTeam']) or 0)}" if played else "vs"
+            lines.append(f"- {m['stage']}: {home} {score} {away}")
+    return lines
 
 
-def recap_prompt(gw: int, fixtures: List[Dict[str, Any]]) -> str:
+def _standings_lines(sd, cup: Dict[str, Any], state: Dict[str, Any], as_of: int) -> List[str]:
+    """The CL group table (up to the end of the group stage) and/or the knockout bracket."""
+    lines = []
+    group_gws = [g for g, ms in sd.CL_SCHEDULE_DEFS.items() if "tie" not in ms[0]]
+    if cup["name"] == "Champions League" and as_of <= max(group_gws):
+        left = [g for g in group_gws if g > as_of]
+        lines.append(f"Group table after GW {as_of} (group matchdays: GW {', '.join(map(str, group_gws))}; "
+                     + (f"still to play: GW {', '.join(map(str, left))}" if left else "group stage finished") + "):")
+        for r in state["cl_group_table"]:
+            played = r["w"] + r["d"] + r["l"]
+            lines.append(f"{r['pos']}. {_club(sd, r['team'])}: P{played} W{r['w']} D{r['d']} L{r['l']}, "
+                         f"{r['pts']} pts, {_num(r['pf'])} for, {_num(r['pa'])} against")
+        if not state["cl_group_done"]:
+            return lines
+    lines.append(f"Knockout bracket after GW {as_of}:")
+    for rnd in getattr(sd, cup["rounds"]):
+        lines.append(f"{rnd.get('round') or rnd.get('name')}:")
+        lines += [f"- {_knockout_line(sd, cup, state, t)}" for t in rnd["matches"]]
+    return lines
+
+
+def cup_briefing(gw: int, kind: str, gameweek_matchups: Dict[Any, List[Dict[str, Any]]]) -> str:
+    """Prompt text covering both cups for a post: this gameweek's cup fixtures or results, where each
+    cup stands, and (in a recap) next gameweek's cup fixtures. Empty in a week with no cup action.
+    Everything is as of the post's point in time: after gameweek `gw` for a recap, before it for a preview."""
+    import sync_data as sd
+
+    recap = kind == "recap"
+    as_of = gw if recap else gw - 1
+    scores: Dict[tuple, float] = {}
+    for week, fixtures in gameweek_matchups.items():
+        if int(week) > as_of:
+            continue
+        for m in fixtures:
+            if m.get("competition") == "league" and m.get("status") == "Final":
+                scores[(int(week), m["homeTeam"])] = m["homeScore"]
+                scores[(int(week), m["awayTeam"])] = m["awayScore"]
+    completed = sorted({week for week, _ in scores})
+
+    def score_of(week: int, team: str):
+        return scores.get((week, team))
+
+    state = sd.resolve_tournaments(completed, lambda week: "Final" if week in completed else "Scheduled", score_of)
+
+    sections = []
+    for cup in CUPS:
+        schedule = getattr(sd, cup["schedule"])
+        name = cup["name"]
+        if gw in schedule:
+            fixtures = _fixture_lines(sd, gw, cup, state, score_of, played=recap)
+            standings = _standings_lines(sd, cup, state, as_of)
+            if recap:
+                ask = (f"Give it its own `## {name}` section after the results (Champions League before Lingineni Cup): "
+                       f"every {name} result this gameweek with the key players on each side, then where the "
+                       f"competition stands now: who's in the running, who went through or out, and who they "
+                       f"meet next.")
+            else:
+                ask = (f"Give it its own `## {name}` section after the match of the week (Champions League before "
+                       f"Lingineni Cup): a pick for every {name} fixture this gameweek (in a second leg, who goes "
+                       f"through on aggregate) with each side's key player, then where the competition stands "
+                       f"going in and what's riding on this round.")
+            sections.append(
+                f"This gameweek {'had' if recap else 'has'} {name} fixtures. {cup['rules']} {ask} Take the "
+                f"{name}'s fixtures, results, table and bracket only from here, and don't call a club through "
+                f"or out unless it says so here.\n\n{name} fixtures in GW {gw}:\n" + "\n".join(fixtures)
+                + "\n\n" + "\n".join(standings)
+            )
+        elif recap and gw + 1 in schedule:
+            fixtures = _fixture_lines(sd, gw + 1, cup, state, score_of, played=False)
+            sections.append(
+                f"The {name} is back in GW {gw + 1}. {cup['rules']} Give its fixtures a line or two in "
+                f"\"Looking ahead\", taken only from here:\n" + "\n".join(fixtures)
+            )
+    return "".join("\n\n" + s for s in sections)
+
+
+def recap_prompt(gw: int, gameweek_matchups: Dict[Any, List[Dict[str, Any]]]) -> str:
     return (
         f"Write the weekly recap for gameweek {gw}, using the `gameweek_recap` skill.\n\n"
         f"Write it as if it's the morning after gameweek {gw} finished. The tools may return data "
@@ -92,14 +236,27 @@ def recap_prompt(gw: int, fixtures: List[Dict[str, Any]]) -> str:
         f"and work out form and season averages from get_weekly_scores rows up to week {gw} only "
         f"(get_form_table covers the whole season so far, so only use it if {gw} is the latest "
         f"played week). For \"Looking ahead\", use get_matchups({gw + 1}) for the fixtures and don't "
-        f"mention how they turned out." + cup_section(fixtures, final=True) + "\n\n" + PUBLISHING_NOTE
+        f"mention how they turned out." + cup_briefing(gw, "recap", gameweek_matchups) + "\n\n" + PUBLISHING_NOTE
     )
 
 
-def preview_prompt(gw: int, fixtures: List[Dict[str, Any]]) -> str:
+def preview_prompt(gw: int, gameweek_matchups: Dict[Any, List[Dict[str, Any]]]) -> str:
+    fixtures = gameweek_matchups.get(gw) or gameweek_matchups.get(str(gw)) or []
+    # Rewriting the preview of a gameweek that has already started (news.py --preview N --force): the
+    # tools default to the season so far, so steer them back to what was known before kickoff.
+    backfill = any(m.get("status") in ("Live", "Final") for m in fixtures)
+    looking_back = (
+        f" Write it as if gameweek {gw} hasn't kicked off yet. The tools return data from gameweek {gw} "
+        f"and later too: ignore all of it, and never mention how gameweek {gw} turned out. Use "
+        f"get_standings(through_week={gw - 1}) for the table, work out form and season averages from "
+        f"get_weekly_scores rows up to week {gw - 1} only (not get_form_table), count only "
+        f"get_head_to_head meetings before week {gw}, and for players' season points use "
+        f"get_player_stats(names, to_week={gw - 1}) instead of get_squad, whose totals include later weeks."
+    ) if backfill else ""
     return (
         f"Write the preview of gameweek {gw}, using the `gameweek_preview` skill. "
-        f"Gameweek {gw - 1} is the latest finished week." + cup_section(fixtures, final=False) + "\n\n" + PUBLISHING_NOTE
+        f"Gameweek {gw - 1} is the latest finished week." + looking_back
+        + cup_briefing(gw, "preview", gameweek_matchups) + "\n\n" + PUBLISHING_NOTE
     )
 
 
@@ -149,8 +306,7 @@ def _split_title(text: str) -> tuple[str, str]:
 
 def generate_post(agent, gw: int, kind: str, matchups: Dict[Any, List[Dict[str, Any]]]) -> Path:
     """Has Commish Bot write one post and saves it. Raises rather than saving a reply that looks broken."""
-    fixtures = matchups.get(gw) or matchups.get(str(gw)) or []
-    prompt = recap_prompt(gw, fixtures) if kind == "recap" else preview_prompt(gw, fixtures)
+    prompt = recap_prompt(gw, matchups) if kind == "recap" else preview_prompt(gw, matchups)
     text = _final_text(agent.run(prompt))
     title, body = _split_title(text)
     if len(body) < MIN_BODY_CHARS:

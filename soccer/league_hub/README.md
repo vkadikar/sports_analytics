@@ -62,6 +62,9 @@ in that gameweek's league matchup, and fixtures live in `CL_SCHEDULE_DEFS` and `
   placeholder in the next round, in the bracket and everywhere fixtures appear (match pages, manager profiles, News).
 - **Level ties:** the bylaws have no tiebreak, so a level tie shows "awaiting commissioners' ruling" and the next round
   waits. Record the decision in `CUP_TIE_RULINGS` in `sync_data.py`.
+- **News:** Commish Bot's tools only see league matchups, so `news.py` hands it each cup's fixtures, the Champions
+  League group table and the brackets, worked out as of the post (after the gameweek for a recap, before it for a
+  preview). A cup gets its own section in weeks it plays, and a line in the recap's "Looking ahead" the week before.
 
 ### Lineups and squads
 
