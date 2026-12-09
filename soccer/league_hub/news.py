@@ -241,10 +241,22 @@ def recap_prompt(gw: int, gameweek_matchups: Dict[Any, List[Dict[str, Any]]]) ->
 
 
 def preview_prompt(gw: int, gameweek_matchups: Dict[Any, List[Dict[str, Any]]]) -> str:
+    fixtures = gameweek_matchups.get(gw) or gameweek_matchups.get(str(gw)) or []
+    # Rewriting the preview of a gameweek that has already started (news.py --preview N --force): the
+    # tools default to the season so far, so steer them back to what was known before kickoff.
+    backfill = any(m.get("status") in ("Live", "Final") for m in fixtures)
+    looking_back = (
+        f" Write it as if gameweek {gw} hasn't kicked off yet. The tools return data from gameweek {gw} "
+        f"and later too: ignore all of it, and never mention how gameweek {gw} turned out. Use "
+        f"get_standings(through_week={gw - 1}) for the table, work out form and season averages from "
+        f"get_weekly_scores rows up to week {gw - 1} only (not get_form_table), count only "
+        f"get_head_to_head meetings before week {gw}, and for players' season points use "
+        f"get_player_stats(names, to_week={gw - 1}) instead of get_squad, whose totals include later weeks."
+    ) if backfill else ""
     return (
         f"Write the preview of gameweek {gw}, using the `gameweek_preview` skill. "
-        f"Gameweek {gw - 1} is the latest finished week." + cup_briefing(gw, "preview", gameweek_matchups)
-        + "\n\n" + PUBLISHING_NOTE
+        f"Gameweek {gw - 1} is the latest finished week." + looking_back
+        + cup_briefing(gw, "preview", gameweek_matchups) + "\n\n" + PUBLISHING_NOTE
     )
 
 
